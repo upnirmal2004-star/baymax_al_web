@@ -51,7 +51,6 @@
       --card: rgba(255, 255, 255, 0.05);
       --card-border: rgba(255, 255, 255, 0.12);
       --primary: #38BDF8;
-      --primary-dark: #0284C7;
       --accent: #34D399;
       --warning: #FBBF24;
       --text: #F8FAFC;
@@ -135,7 +134,7 @@
     /* Hero */
     .hero {
       text-align: center;
-      padding: 12px 0 28px;
+      padding: 12px 0 24px;
     }
 
     .hero-tag {
@@ -173,7 +172,7 @@
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
       max-width: 640px;
-      margin: 0 auto 28px;
+      margin: 0 auto 24px;
     }
 
     .btn {
@@ -214,55 +213,14 @@
       opacity: 0.9;
     }
 
-    /* Front Screen Payment Rules Notice */
-    .notice-box {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(251, 191, 36, 0.38);
-      border-radius: 18px;
-      padding: 20px 22px;
-      margin-bottom: 32px;
-      text-align: left;
-    }
-
-    .notice-title {
-      color: var(--warning);
-      font-weight: 800;
-      font-size: 16px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .notice-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      font-size: 14.5px;
-      color: #E2E8F0;
-    }
-
-    .notice-list li {
-      padding-left: 22px;
-      position: relative;
-    }
-
-    .notice-list li::before {
-      content: "✔";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 800;
-    }
-
     /* Apple Guide Panel */
     .apple-guide {
       display: none;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.5);
       border-radius: 20px;
       padding: 24px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       animation: fadeIn 0.25s ease;
     }
 
@@ -278,13 +236,13 @@
     .apple-guide h3 {
       font-size: 18px;
       color: var(--primary);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .apple-steps {
       display: grid;
       gap: 10px;
-      margin: 16px 0 20px;
+      margin: 14px 0 18px;
       font-size: 14.5px;
       color: #CBD5E1;
     }
@@ -309,6 +267,94 @@
       text-decoration: none;
       font-size: 15px;
       width: 100%;
+    }
+
+    /* Separate Android & Apple Platform Cards */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .platform-card {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .platform-android {
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    .platform-apple {
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .platform-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .platform-android .platform-header {
+      color: var(--accent);
+    }
+
+    .platform-apple .platform-header {
+      color: var(--primary);
+    }
+
+    .platform-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      color: #E2E8F0;
+    }
+
+    .platform-points li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .platform-points li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      font-weight: 900;
+      color: #94A3B8;
+    }
+
+    /* Yellow Highlight Box for Offline / Bank Slip Notice */
+    .yellow-alert {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #FDE68A;
+      padding: 13px 15px;
+      border-radius: 13px;
+      font-size: 13.8px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .yellow-alert strong {
+      color: #FBBF24;
+    }
+
+    .scroll-slip-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: #FBBF24;
+      text-decoration: underline;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     /* Features Grid */
@@ -534,20 +580,39 @@
       </a>
     </section>
 
-    <!-- Front Screen Payment & Access Instructions -->
-    <section class="notice-box">
-      <div class="notice-title">📌 වැදගත් දැනුම්දීමයි — Android සහ Apple භාවිතා කරන්නන් සඳහා</div>
-      <ul class="notice-list">
-        <li>
-          <strong>Android භාවිතා කරන්නන්:</strong> ඉහත <em>Download for Android</em> බොත්තමෙන් APK එක Download කර Install කරගන්න. ඔබට ඇප් එක ඇතුළතින්ම Online ගෙවීම් (In-App Payment) හෝ පහළ බැංකු තැන්පතු ක්‍රමය භාවිතා කළ හැක.
-        </li>
-        <li>
-          <strong>Apple (iPhone / iPad) භාවිතා කරන්නන්:</strong> Apple උපාංගවල ඇප් එක තුළින් Online ගෙවීම් කළ නොහැක. Pro පහසුකම් Unlock කරගැනීමට පහළ සඳහන් බැංකු ගිණුමට මුදල් තැන්පත් කර රිසිට්පත (Bank Slip) WhatsApp හරහා එවිය යුතුය (0% අමතර ගාස්තු).
-        </li>
-        <li>
-          <strong>ක්ෂණික Unlock කිරීම:</strong> ඔබ බැංකු රිසිට්පත සමඟ ඔබගේ <strong>නම</strong> සහ ඇප් එකට Log වන <strong>Email ලිපිනය</strong> WhatsApp කළ පසු, ඔබගේ ගිණුම කඩිනමින් Unlock කර දෙනු ලැබේ.
-        </li>
-      </ul>
+    <!-- Separate Detailed Instructions for Android & Apple -->
+    <section class="platform-grid">
+      <!-- Android Card -->
+      <div class="platform-card platform-android">
+        <div>
+          <div class="platform-header">🤖 Android භාවිතා කරන්නන් සඳහා සම්පූර්ණ විස්තර</div>
+          <ul class="platform-points" style="margin-top:12px;">
+            <li><strong>Download &amp; Install:</strong> ඉහත <em>Download for Android</em> බොත්තම ඔබා <code>app-release.apk</code> ෆයිල් එක Download කර Install කරගන්න (Unknown Sources අවසරය ඉල්ලුවහොත් Allow කරන්න).</li>
+            <li><strong>ගෙවීම් ක්‍රම:</strong> Google Play Store හරහා Install කළ පරිශීලකයන්ට ඇප් එක තුළින්ම Online ගෙවීම් (In-App Billing) සිදු කළ හැක.</li>
+            <li><strong>ක්ෂණික Unlock කිරීම:</strong> ගෙවීම සිදු කළ පසු ඔබගේ Google ගිණුම හරහා Pro පහසුකම් සක්‍රිය වේ.</li>
+          </ul>
+        </div>
+        <div class="yellow-alert">
+          ⚠️ <strong>විශේෂ දැනුම්දීමයි:</strong> ඔන්ලයින් ගෙවීම් සිදු කළ නොහැකි අය (හෝ APK එකෙන් Install කිරීම නිසා Google Play ගෙවීම් දෝෂයක් මතු වන අය) පහළ <strong>මේ වෙබ්සයිට් එකේ ඇති බැංකු ස්ලිප් (Bank Slip) ක්‍රමය භාවිතා කරන්න.</strong><br/>
+          <span class="scroll-slip-link" onclick="scrollToBank()">👇 බැංකු ස්ලිප් ක්‍රමය වෙත යන්න</span>
+        </div>
+      </div>
+
+      <!-- Apple Card -->
+      <div class="platform-card platform-apple">
+        <div>
+          <div class="platform-header">🍎 Apple (iPhone / iPad) භාවිතා කරන්නන් සඳහා සම්පූර්ණ විස්තර</div>
+          <ul class="platform-points" style="margin-top:12px;">
+            <li><strong>App එක ලබා ගැනීම:</strong> ඉහත <em>Download for Apple (iOS)</em> බොත්තම ඔබා Safari හරහා Web App එක Home Screen එකට Add කරගන්න.</li>
+            <li><strong>ගෙවීම් නීතිය:</strong> Apple භාවිතා කරන්නන්ට <strong>Google Play හරහා ඔන්ලයින් ගෙවන්න බැහැ</strong>. එබැවින් Apple පාරිභෝගිකයන් <strong>මෙම වෙබ්සයිට් එකේ ඇති බැංකු ස්ලිප් (Bank Slip) ක්‍රමය පමණක් භාවිතා කරන්න.</strong></li>
+            <li><strong>ක්ෂණික Unlock කිරීම:</strong> බැංකු රිසිට්පත (Bank Slip) සමඟ ඔබගේ <strong>නම</strong> සහ ඇප් එකට Log වන <strong>Email ලිපිනය</strong> WhatsApp කළ පසු, ඔබගේ ගිණුම කඩිනමින් Unlock කර දෙනු ලැබේ (0% අමතර ගාස්තු).</li>
+          </ul>
+        </div>
+        <div class="yellow-alert" style="background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.45); color: #BAE6FD;">
+          ℹ️ <strong>Apple පාරිභෝගිකයන් සඳහා:</strong> පහළ ඇති බැංකු ගිණුමට මුදල් තැන්පත් කර රිසිට්පත WhatsApp හරහා එවන්න.<br/>
+          <span class="scroll-slip-link" style="color:#38BDF8;" onclick="scrollToBank()">👇 බැංකු ස්ලිප් ක්‍රමය වෙත යන්න</span>
+        </div>
+      </div>
     </section>
 
     <!-- Features -->
@@ -577,9 +642,9 @@
 
     <!-- Bank Transfer & Slip Verification -->
     <section class="payment-card" id="bank-payment">
-      <h3>🏦 බැංකු තැන්පතු මගින් Pro Unlock කිරීම (0% Fee — Apple &amp; Offline)</h3>
+      <h3>🏦 බැංකු තැන්පතු (Bank Slip) මගින් Pro Unlock කිරීම — 0% අමතර ගාස්තු</h3>
       <p class="payment-desc">
-        පහත Bank of Ceylon ගිණුමට අදාළ මුදල තැන්පත් කර (Online Transfer හෝ CDM/Bank Slip), පහළ පෝරමය පුරවා WhatsApp හරහා රිසිට්පත එවන්න.
+        Apple පාරිභෝගිකයන් සහ ඔන්ලයින් ගෙවීම් සිදු කළ නොහැකි Android පාරිභෝගිකයන් පහත Bank of Ceylon ගිණුමට අදාළ මුදල තැන්පත් කර (Online Transfer හෝ CDM/Bank Slip), පහළ පෝරමය පුරවා WhatsApp හරහා රිසිට්පත එවන්න.
       </p>
 
       <div class="bank-details">
@@ -627,6 +692,10 @@
       if (guide.classList.contains('active')) {
         guide.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
+    }
+
+    function scrollToBank() {
+      document.getElementById('bank-payment').scrollIntoView({ behavior: 'smooth' });
     }
 
     function copyAcc() {
