@@ -187,6 +187,7 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
+      font-family: inherit;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
@@ -210,7 +211,7 @@
       display: block;
       font-size: 11.5px;
       font-weight: 500;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     /* Apple Guide Panel */
@@ -242,7 +243,7 @@
     .apple-steps {
       display: grid;
       gap: 10px;
-      margin: 14px 0 18px;
+      margin: 14px 0 16px;
       font-size: 14.5px;
       color: #CBD5E1;
     }
@@ -254,6 +255,21 @@
       border-left: 3px solid var(--primary);
     }
 
+    .safari-tip {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #FDE68A;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    .apple-actions {
+      display: grid;
+      gap: 10px;
+    }
+
     .btn-launch-ios {
       display: inline-flex;
       align-items: center;
@@ -262,11 +278,35 @@
       background: #F8FAFC;
       color: #0F172A;
       font-weight: 800;
-      padding: 14px 24px;
+      padding: 14px 20px;
       border-radius: 14px;
       text-decoration: none;
       font-size: 15px;
       width: 100%;
+    }
+
+    .btn-copy-safari {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      font-weight: 800;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      width: 100%;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-copy-safari.copied {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: rgba(52, 211, 153, 0.75);
+      color: #6EE7B7;
     }
 
     /* Separate Android & Apple Platform Cards */
@@ -320,22 +360,22 @@
     }
 
     .platform-points li {
-      padding-left: 20px;
+      padding-left: 18px;
       position: relative;
     }
 
     .platform-points li::before {
       content: "•";
       position: absolute;
-      left: 4px;
+      left: 3px;
       font-weight: 900;
       color: #94A3B8;
     }
 
-    /* Yellow Highlight Box for Offline / Bank Slip Notice */
+    /* Yellow Highlight Box for Android Offline / Bank Slip Notice */
     .yellow-alert {
       background: rgba(251, 191, 36, 0.14);
-      border: 1px solid rgba(251, 191, 36, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.58);
       color: #FDE68A;
       padding: 13px 15px;
       border-radius: 13px;
@@ -346,6 +386,21 @@
 
     .yellow-alert strong {
       color: #FBBF24;
+    }
+
+    .blue-alert {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      color: #BAE6FD;
+      padding: 13px 15px;
+      border-radius: 13px;
+      font-size: 13.8px;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .blue-alert strong {
+      color: #38BDF8;
     }
 
     .scroll-slip-link {
@@ -454,6 +509,7 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
     }
 
     .slip-form {
@@ -463,22 +519,22 @@
 
     .input-group {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
     }
 
-    input {
+    input, select {
       width: 100%;
       padding: 13px 14px;
       border-radius: 12px;
       border: 1px solid var(--card-border);
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: #FFFFFF;
       font-size: 14px;
       font-family: inherit;
     }
 
-    input:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -492,6 +548,7 @@
       font-weight: 800;
       border: none;
       cursor: pointer;
+      font-family: inherit;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -519,7 +576,7 @@
           <span>G.C.E. A/L Smart Study Companion</span>
         </div>
       </div>
-      <div class="version-pill">v1.0 Official</div>
+      <div class="version-pill">Official Release</div>
     </header>
 
     <!-- Hero -->
@@ -533,13 +590,14 @@
       <!-- Download Buttons -->
       <div class="download-grid">
         <a
+          id="androidDownloadBtn"
           class="btn btn-android"
-          href="https://github.com/upnirmal2004-star/baymax_al_web/releases/download/v1.0/app-release.apk"
+          href="https://github.com/upnirmal2004-star/baymax_al_web/releases/latest/download/app-release.apk"
         >
           <span>🤖</span>
           <div style="text-align:left;">
-            Download for Android
-            <span class="btn-sub">Direct APK Installer (v1.0 • 66 MB)</span>
+            <span id="androidBtnTitle">Download for Android</span>
+            <span id="androidBtnSub" class="btn-sub">Direct APK Installer (Latest Version)</span>
           </div>
         </a>
 
@@ -557,7 +615,7 @@
     <section id="appleGuide" class="apple-guide">
       <h3>🍎 Apple (iPhone / iPad) සඳහා Baymax AL ස්ථාපනය කරන ආකාරය</h3>
       <p style="font-size:14px; color:#94A3B8;">
-        Apple iOS උපාංග සඳහා App Store වෙනුවට අපගේ නිල Web App එක Safari හරහා Home Screen එකට Add කරගැනීමෙන් සාමාන්‍ය ඇප් එකක් ලෙසම භාවිතා කළ හැක:
+        Apple iOS උපාංග සඳහා App Store වෙනුවට අපගේ නිල Web App එක <strong>Safari</strong> හරහා Home Screen එකට Add කරගැනීමෙන් සාමාන්‍ය ඇප් එකක් ලෙසම භාවිතා කළ හැක (අලුත් Updates ස්වයංක්‍රීයව ලැබේ):
       </p>
       <div class="apple-steps">
         <div class="apple-step">
@@ -570,14 +628,31 @@
           <strong>පියවර 3:</strong> පහළට Scroll කර <strong>"Add to Home Screen"</strong> තෝරා උඩ දකුණු පැත්තේ <strong>"Add"</strong> ඔබන්න.
         </div>
       </div>
-      <a
-        class="btn-launch-ios"
-        href="https://upnirmal2004-star.github.io/baymax_al_app/"
-        target="_blank"
-        rel="noopener"
-      >
-        🚀 1. Baymax AL App එක විවෘත කරන්න (Open iOS App)
-      </a>
+
+      <div class="safari-tip">
+        💡 <strong>WhatsApp, Facebook හෝ Chrome තුළින් පැමිණියේ නම්:</strong> "Add to Home Screen" පහසුකම පෙනෙන්නේ <strong>Safari</strong> බ්‍රව්සරයේ පමණි. එබැවින් පහළ Copy බොත්තමෙන් App Link එක Copy කර <strong>Safari</strong> හි Paste කර විවෘත කරගන්න.
+      </div>
+
+      <div class="apple-actions">
+        <a
+          id="appleLaunchBtn"
+          class="btn-launch-ios"
+          href="https://upnirmal2004-star.github.io/baymax_al_app/"
+          target="_blank"
+          rel="noopener"
+        >
+          🚀 Baymax AL App එක විවෘත කරන්න (Open iOS App)
+        </a>
+
+        <button
+          id="copySafariBtn"
+          class="btn-copy-safari"
+          type="button"
+          onclick="copyAppleLink()"
+        >
+          📋 Safari සඳහා App Link එක Copy කරගන්න
+        </button>
+      </div>
     </section>
 
     <!-- Separate Detailed Instructions for Android & Apple -->
@@ -587,13 +662,13 @@
         <div>
           <div class="platform-header">🤖 Android භාවිතා කරන්නන් සඳහා සම්පූර්ණ විස්තර</div>
           <ul class="platform-points" style="margin-top:12px;">
-            <li><strong>Download &amp; Install:</strong> ඉහත <em>Download for Android</em> බොත්තම ඔබා <code>app-release.apk</code> ෆයිල් එක Download කර Install කරගන්න (Unknown Sources අවසරය ඉල්ලුවහොත් Allow කරන්න).</li>
-            <li><strong>ගෙවීම් ක්‍රම:</strong> Google Play Store හරහා Install කළ පරිශීලකයන්ට ඇප් එක තුළින්ම Online ගෙවීම් (In-App Billing) සිදු කළ හැක.</li>
-            <li><strong>ක්ෂණික Unlock කිරීම:</strong> ගෙවීම සිදු කළ පසු ඔබගේ Google ගිණුම හරහා Pro පහසුකම් සක්‍රිය වේ.</li>
+            <li><strong>Download &amp; Install:</strong> ඉහත <em>Download for Android</em> බොත්තම ඔබා ඇප් එක Download කර Install කරගන්න (APK එකක් නම් Unknown Sources අවසරය ඉල්ලුවහොත් Allow කරන්න).</li>
+            <li><strong>ඔන්ලයින් ගෙවීම්:</strong> Google Play Store හරහා Install කළ පරිශීලකයන්ට ඇප් එක තුළින්ම Online ගෙවීම් (In-App Billing) සිදු කළ හැක.</li>
+            <li><strong>ක්ෂණික Unlock කිරීම:</strong> ගෙවීම තහවුරු වූ පසු ඔබගේ ගිණුම හරහා Pro පහසුකම් සක්‍රිය වේ.</li>
           </ul>
         </div>
         <div class="yellow-alert">
-          ⚠️ <strong>විශේෂ දැනුම්දීමයි:</strong> ඔන්ලයින් ගෙවීම් සිදු කළ නොහැකි අය (හෝ APK එකෙන් Install කිරීම නිසා Google Play ගෙවීම් දෝෂයක් මතු වන අය) පහළ <strong>මේ වෙබ්සයිට් එකේ ඇති බැංකු ස්ලිප් (Bank Slip) ක්‍රමය භාවිතා කරන්න.</strong><br/>
+          ⚠️ <strong>විශේෂ දැනුම්දීමයි:</strong> ඔන්ලයින් ගෙවීම් සිදු කළ නොහැකි අය (හෝ APK එකෙන් Install කිරීම නිසා Google Play ගෙවීම් දෝෂයක් මතු වන අය) <strong>මේ වෙබ්සයිට් එකේ ඇති බැංකු ස්ලිප් (Bank Slip) ක්‍රමය භාවිතා කරන්න.</strong><br />
           <span class="scroll-slip-link" onclick="scrollToBank()">👇 බැංකු ස්ලිප් ක්‍රමය වෙත යන්න</span>
         </div>
       </div>
@@ -604,12 +679,12 @@
           <div class="platform-header">🍎 Apple (iPhone / iPad) භාවිතා කරන්නන් සඳහා සම්පූර්ණ විස්තර</div>
           <ul class="platform-points" style="margin-top:12px;">
             <li><strong>App එක ලබා ගැනීම:</strong> ඉහත <em>Download for Apple (iOS)</em> බොත්තම ඔබා Safari හරහා Web App එක Home Screen එකට Add කරගන්න.</li>
-            <li><strong>ගෙවීම් නීතිය:</strong> Apple භාවිතා කරන්නන්ට <strong>Google Play හරහා ඔන්ලයින් ගෙවන්න බැහැ</strong>. එබැවින් Apple පාරිභෝගිකයන් <strong>මෙම වෙබ්සයිට් එකේ ඇති බැංකු ස්ලිප් (Bank Slip) ක්‍රමය පමණක් භාවිතා කරන්න.</strong></li>
+            <li><strong>ගෙවීම් නීතිය:</strong> Apple පාරිභෝගිකයන්ට <strong>Google Play හරහා ඔන්ලයින් ගෙවන්න බැහැ</strong>. එබැවින් Apple පාරිභෝගිකයන් <strong>මෙම වෙබ්සයිට් එකේ ඇති බැංකු ස්ලිප් (Bank Slip) ක්‍රමය පමණක් භාවිතා කරන්න.</strong></li>
             <li><strong>ක්ෂණික Unlock කිරීම:</strong> බැංකු රිසිට්පත (Bank Slip) සමඟ ඔබගේ <strong>නම</strong> සහ ඇප් එකට Log වන <strong>Email ලිපිනය</strong> WhatsApp කළ පසු, ඔබගේ ගිණුම කඩිනමින් Unlock කර දෙනු ලැබේ (0% අමතර ගාස්තු).</li>
           </ul>
         </div>
-        <div class="yellow-alert" style="background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.45); color: #BAE6FD;">
-          ℹ️ <strong>Apple පාරිභෝගිකයන් සඳහා:</strong> පහළ ඇති බැංකු ගිණුමට මුදල් තැන්පත් කර රිසිට්පත WhatsApp හරහා එවන්න.<br/>
+        <div class="blue-alert">
+          ℹ️ <strong>Apple පාරිභෝගිකයන් සඳහා:</strong> පහළ ඇති බැංකු ගිණුමට මුදල් තැන්පත් කර රිසිට්පත WhatsApp හරහා එවන්න.<br />
           <span class="scroll-slip-link" style="color:#38BDF8;" onclick="scrollToBank()">👇 බැංකු ස්ලිප් ක්‍රමය වෙත යන්න</span>
         </div>
       </div>
@@ -660,7 +735,7 @@
           <span class="bank-label">ගිණුම් අංකය (Account No):</span>
           <div style="display:flex; align-items:center; gap:10px;">
             <span class="bank-value" id="accNumber" style="font-size:16px; color:#34D399;">0094822041</span>
-            <button class="copy-btn" type="button" onclick="copyAcc()">Copy</button>
+            <button id="copyAccBtn" class="copy-btn" type="button" onclick="copyAcc()">Copy</button>
           </div>
         </div>
         <div class="bank-row">
@@ -673,6 +748,10 @@
         <div class="input-group">
           <input type="text" id="studentName" placeholder="ඔබේ නම (උදා: කසුන් පෙරේරා)" />
           <input type="email" id="studentEmail" placeholder="ඇප් එකට Log වන Email ලිපිනය" />
+          <select id="studentDevice">
+            <option value="Android">🤖 Android ෆෝන් එකක්</option>
+            <option value="Apple (iOS)">🍎 Apple (iPhone / iPad)</option>
+          </select>
         </div>
         <button class="btn-whatsapp" type="button" onclick="sendSlipWhatsApp()">
           💬 WhatsApp හරහා රිසිට්පත (Bank Slip) එවන්න
@@ -686,6 +765,40 @@
   </div>
 
   <script>
+    // =========================================================================
+    // BAYMAX AL FINAL CONFIG
+    // Google Play Store එකේ ඇප් එක Live වුණු දවසට පහළ playStoreUrl එකේ '' ඇතුළට
+    // ඔයාගේ Play Store ලින්ක් එක දාන්න — Android බොත්තම ඉබේම Play Store වෙත මාරු වේ.
+    // =========================================================================
+    const APP_CONFIG = {
+      playStoreUrl: '',
+      androidApkUrl: 'https://github.com/upnirmal2004-star/baymax_al_web/releases/latest/download/app-release.apk',
+      appleWebAppUrl: 'https://upnirmal2004-star.github.io/baymax_al_app/',
+      whatsappEncoded: 'OTQ3MTMyNDIxODQ='
+    };
+
+    // Apply Android Download Link (Play Store if configured, otherwise Latest APK)
+    (function initLinks() {
+      const androidBtn = document.getElementById('androidDownloadBtn');
+      const androidTitle = document.getElementById('androidBtnTitle');
+      const androidSub = document.getElementById('androidBtnSub');
+      const appleLaunchBtn = document.getElementById('appleLaunchBtn');
+
+      if (APP_CONFIG.playStoreUrl && APP_CONFIG.playStoreUrl.trim() !== '') {
+        androidBtn.href = APP_CONFIG.playStoreUrl.trim();
+        androidBtn.target = '_blank';
+        androidBtn.rel = 'noopener';
+        androidTitle.innerText = 'Get it on Google Play';
+        androidSub.innerText = 'Official Android App (Auto Updates)';
+      } else {
+        androidBtn.href = APP_CONFIG.androidApkUrl;
+        androidTitle.innerText = 'Download for Android';
+        androidSub.innerText = 'Direct APK Installer (Latest Version)';
+      }
+
+      appleLaunchBtn.href = APP_CONFIG.appleWebAppUrl;
+    })();
+
     function toggleAppleGuide() {
       const guide = document.getElementById('appleGuide');
       guide.classList.toggle('active');
@@ -698,28 +811,73 @@
       document.getElementById('bank-payment').scrollIntoView({ behavior: 'smooth' });
     }
 
+    function copyTextSafe(text, onSuccess) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+          fallbackCopy(text, onSuccess);
+        });
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      try {
+        document.execCommand('copy');
+        onSuccess();
+      } catch (e) {
+        alert('කරුණාකර මෙම විස්තරය Copy කරගන්න:\n' + text);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function copyAppleLink() {
+      const btn = document.getElementById('copySafariBtn');
+      copyTextSafe(APP_CONFIG.appleWebAppUrl, function () {
+        btn.classList.add('copied');
+        btn.innerText = '✅ Link එක Copy විය! දැන් Safari හි Paste කරන්න';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.innerText = '📋 Safari සඳහා App Link එක Copy කරගන්න';
+        }, 3500);
+      });
+    }
+
     function copyAcc() {
       const acc = document.getElementById('accNumber').innerText;
-      navigator.clipboard.writeText(acc);
-      alert('ගිණුම් අංකය Copy විය: ' + acc);
+      const btn = document.getElementById('copyAccBtn');
+      copyTextSafe(acc, function () {
+        btn.innerText = 'Copied ✓';
+        setTimeout(function () {
+          btn.innerText = 'Copy';
+        }, 2500);
+      });
     }
 
     function sendSlipWhatsApp() {
       const name = document.getElementById('studentName').value.trim();
       const email = document.getElementById('studentEmail').value.trim();
+      const device = document.getElementById('studentDevice').value;
 
       if (!name || !email) {
         alert('කරුණාකර ඔබේ නම සහ ඇප් එකට Log වන Email ලිපිනය ඇතුළත් කරන්න.');
         return;
       }
 
-      // Encoded WhatsApp destination
-      const phone = atob('OTQ3MTMyNDIxODQ=');
+      const phone = atob(APP_CONFIG.whatsappEncoded);
       const msg =
         'ආයුබෝවන් Baymax AL Admin,\n\n' +
         'මම Pro පහසුකම් Unlock කරගැනීම සඳහා බැංකු තැන්පතුවක් සිදු කළෙමි.\n\n' +
         '👤 නම: ' + name + '\n' +
-        '📧 App Email: ' + email + '\n\n' +
+        '📧 App Email: ' + email + '\n' +
+        '📱 උපාංගය: ' + device + '\n\n' +
         '(මම දැන් ගෙවීම් රිසිට්පත / Bank Slip එක පහතින් එවන්නම්)';
 
       const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
