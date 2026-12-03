@@ -78,6 +78,75 @@
       padding: 28px 18px 60px;
     }
 
+    /* Admin 1-Tap Email Copy Popup */
+    .admin-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .admin-modal {
+      background: #111827;
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      border-radius: 22px;
+      padding: 26px 22px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .admin-modal h3 {
+      color: var(--accent);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .admin-email-box {
+      background: #0B1120;
+      border: 1px dashed rgba(56, 189, 248, 0.5);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      word-break: break-all;
+      margin: 14px 0 18px;
+    }
+
+    .btn-admin-copy {
+      width: 100%;
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      margin-bottom: 10px;
+    }
+
+    .btn-admin-close {
+      width: 100%;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
     /* Header */
     .navbar {
       display: flex;
@@ -566,6 +635,23 @@
   </style>
 </head>
 <body>
+  <!-- Admin 1-Tap Email Copy Modal -->
+  <div id="adminCopyOverlay" class="admin-overlay">
+    <div class="admin-modal">
+      <h3>⚡ Admin Quick Email Copy</h3>
+      <p style="font-size:13.5px; color:#94A3B8;">
+        පහළ බොත්තම ඔබා ශිෂ්‍යයාගේ Email ලිපිනය පමණක් Copy කරගෙන Admin Panel එකට Paste කරන්න.
+      </p>
+      <div id="adminCopyEmailText" class="admin-email-box"></div>
+      <button id="adminCopyBtn" class="btn-admin-copy" type="button" onclick="copyAdminEmail()">
+        📋 Email එක විතරක් Copy කරන්න
+      </button>
+      <button class="btn-admin-close" type="button" onclick="closeAdminModal()">
+        වසන්න (Close)
+      </button>
+    </div>
+  </div>
+
   <div class="container">
     <!-- Header -->
     <header class="navbar">
@@ -768,17 +854,18 @@
     // =========================================================================
     // BAYMAX AL FINAL CONFIG
     // 1. Google Play Store Live වුණු දවසට playStoreUrl එකට Link එක දාන්න.
-    // 2. WhatsApp Number (070 4677247) -> Base64 encoded below.
+    // 2. WhatsApp Number: 070 4677247 (94704677247) -> Base64: OTQ3MDQ2NzcyNDc=
     // =========================================================================
     const APP_CONFIG = {
       playStoreUrl: '',
       androidApkUrl: 'https://github.com/upnirmal2004-star/baymax_al_web/releases/latest/download/app-release.apk',
       appleWebAppUrl: 'https://upnirmal2004-star.github.io/baymax_al_app/',
+      siteUrl: 'https://upnirmal2004-star.github.io/baymax_al_web/',
       whatsappEncoded: 'OTQ3MDQ2NzcyNDc='
     };
 
-    // Apply Android Download Link (Play Store if configured, otherwise Latest APK)
-    (function initLinks() {
+    // Apply Android Download Link & Check Admin 1-Tap Copy Param
+    (function initPage() {
       const androidBtn = document.getElementById('androidDownloadBtn');
       const androidTitle = document.getElementById('androidBtnTitle');
       const androidSub = document.getElementById('androidBtnSub');
@@ -797,7 +884,33 @@
       }
 
       appleLaunchBtn.href = APP_CONFIG.appleWebAppUrl;
+
+      // Check if opened via WhatsApp Admin 1-Tap Copy Link (?copy=email)
+      const params = new URLSearchParams(window.location.search);
+      const emailToCopy = params.get('copy');
+      if (emailToCopy && emailToCopy.trim() !== '') {
+        document.getElementById('adminCopyEmailText').innerText = emailToCopy.trim();
+        document.getElementById('adminCopyOverlay').style.display = 'flex';
+      }
     })();
+
+    function copyAdminEmail() {
+      const emailText = document.getElementById('adminCopyEmailText').innerText;
+      const btn = document.getElementById('adminCopyBtn');
+      copyTextSafe(emailText, function () {
+        btn.innerText = '✅ Copy විය! දැන් Admin Panel එකේ Paste කරන්න';
+        setTimeout(function () {
+          btn.innerText = '📋 Email එක විතරක් Copy කරන්න';
+        }, 3000);
+      });
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminCopyOverlay').style.display = 'none';
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    }
 
     function toggleAppleGuide() {
       const guide = document.getElementById('appleGuide');
@@ -872,13 +985,15 @@
       }
 
       const phone = atob(APP_CONFIG.whatsappEncoded);
-      // Email එක වෙනම පේළියක තියෙන නිසා WhatsApp හිදී එය මත Long-press කර Email එක පමණක් Copy කළ හැක
+      const adminCopyLink = APP_CONFIG.siteUrl + '?copy=' + encodeURIComponent(email);
+
       const msg =
         'Baymax AL Pro Unlock\n' +
-        'Name: ' + name + '\n' +
-        'Device: ' + device + '\n\n' +
-        email + '\n\n' +
-        '(ගෙවීම් රිසිට්පත / Bank Slip එක පහතින් එවන්නම්)';
+        '👤 නම: ' + name + '\n' +
+        '📧 Email: ' + email + '\n' +
+        '📱 උපාංගය: ' + device + '\n\n' +
+        'Admin 1-Tap Copy:\n' + adminCopyLink + '\n\n' +
+        '(මම දැන් ගෙවීම් රිසිට්පත / Bank Slip එක පහතින් එවන්නම්)';
 
       const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
       window.location.href = url;
