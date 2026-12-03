@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Baymax AL" />
+  <title>Baymax AL — ඔබේ A/L සහකරු</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-1: #0b1120;
+      --bg-2: #111c36;
+      --card: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.14);
+      --primary: #3b82f6;
+      --primary-2: #ec4899;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.28), transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.25), transparent 45%),
+                  linear-gradient(145deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 470px;
+      height: 100%;
+      max-height: 760px;
+      padding: clamp(14px, 3vh, 26px) 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-shell {
+      width: 100%;
+      height: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 30px;
+      padding: clamp(18px, 3.2vh, 28px) clamp(16px, 4vw, 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(6px, 1.3vh, 10px);
+    }
+
+    .logo-ring {
+      width: clamp(64px, 10vh, 84px);
+      height: clamp(64px, 10vh, 84px);
+      border-radius: 24px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 21px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: clamp(30px, 5vh, 40px);
+    }
+
+    .logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+      font-size: clamp(23px, 3.8vh, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #bfdbfe, #fbcfe8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: clamp(12px, 1.7vh, 13.5px);
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 340px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(9px, 1.6vh, 13px);
+      width: 100%;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 18px;
+      padding: clamp(12px, 1.9vh, 15px) 14px;
+      font-family: inherit;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 700;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-download {
+      flex-direction: column;
+      gap: 4px;
+      padding: clamp(13px, 2vh, 17px) 10px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-download:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-android {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.07));
+    }
+
+    .btn-apple {
+      border-color: rgba(148, 163, 184, 0.45);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+    }
+
+    .btn-icon {
+      font-size: clamp(20px, 3vh, 24px);
+      line-height: 1;
+    }
+
+    .btn-title {
+      font-size: clamp(12.5px, 1.8vh, 14px);
+      font-weight: 800;
+    }
+
+    .btn-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .btn-pay {
+      width: 100%;
+      padding: clamp(14px, 2.2vh, 17px) 16px;
+      background: linear-gradient(95deg, #2563eb, #ec4899);
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.35);
+      font-size: clamp(14px, 2vh, 16px);
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .btn-pay-sub {
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 20px;
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    .copy-btn {
+      border: none;
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .field {
+      width: 100%;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-wa {
+      width: 100%;
+      background: linear-gradient(90deg, #16a34a, #10b981);
+      padding: 13px;
+      font-size: 14px;
+      border-radius: 14px;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      padding: 13px;
+      font-size: 14px;
+      border-radius: 14px;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 12.8px;
+      line-height: 1.45;
+    }
+
+    .step-list li {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 10px 12px;
+      border-radius: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="card-shell">
+      <div class="hero">
+        <div class="logo-ring">
+          <div class="logo-inner" id="logoContainer">🎓</div>
+        </div>
+        <span class="pill">🇱🇰 G.C.E. A/L Smart Study App</span>
+        <h1>Baymax AL</h1>
+        <p class="tagline">
+          විභාගය ජයගන්න AI ගුරුතුමා, Focus Train, Study DND, Smart Timetable සහ Past Papers එකම තැනකින්!
+        </p>
+        <div class="chips">
+          <span class="chip">📚 විෂයන් 35</span>
+          <span class="chip">🩺 AI ගුරුතුමා</span>
+          <span class="chip">🔕 Study DND</span>
+          <span class="chip">⏰ Smart Alarms</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="btn-row">
+          <button class="btn btn-download btn-android" onclick="handleAndroidDownload()">
+            <span class="btn-icon">🤖</span>
+            <span class="btn-title">Download</span>
+            <span class="btn-sub">For Android</span>
+          </button>
+
+          <button class="btn btn-download btn-apple" onclick="openModal('appleModal')">
+            <span class="btn-icon">🍎</span>
+            <span class="btn-title">Download</span>
+            <span class="btn-sub">For Apple (iOS)</span>
+          </button>
+        </div>
+
+        <button class="btn btn-pay" onclick="openModal('payModal')">
+          <span>🚀 Payment — Unlock Forever (රු. 599)</span>
+          <span class="btn-pay-sub">එක වරක් පමණයි • Android & Apple දෙකටම</span>
+        </button>
+      </div>
+
+      <div class="footer">
+        <span>© 2026 Baymax AL</span>
+        <a href="#" onclick="openSupportWhatsApp(event)">💬 WhatsApp උදව්</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="appleModal" onclick="backdropClose(event, 'appleModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>🍎 Download for Apple (iOS)</h2>
+        <button class="close-btn" onclick="closeModal('appleModal')">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:#cbd5e1; margin-bottom:12px;">
+        iPhone / iPad වල App Store නැතිව තත්පර 10න් ඇප් එක Home Screen එකට දාගන්න පුළුවන්:
+      </p>
+      <ul class="step-list">
+        <li><b>1.</b> පහළ <b>"Apple App එක විවෘත කරන්න"</b> බොත්තම <b>Safari Browser</b> එකෙන් ටච් කරන්න.</li>
+        <li><b>2.</b> Safari යට මැද තියෙන <b>Share (⬆️)</b> icon එක ටච් කරන්න.</li>
+        <li><b>3.</b> <b>"Add to Home Screen"</b> ➔ <b>"Add"</b> ඔබන්න. එවෙලේම Baymax AL අයිකනය Home Screen එකට එනවා!</li>
+      </ul>
+      <button class="btn btn-primary-full" onclick="openAppleWebApp()">
+        🍎 Apple App එක විවෘත කරන්න
+      </button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="payModal" onclick="backdropClose(event, 'payModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>💳 Baymax AL — රු. 599 (Lifetime)</h2>
+        <button class="close-btn" onclick="closeModal('payModal')">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabBank" onclick="switchPayTab('bank')">🏦 Bank / Slip (0% Fee)</button>
+        <button class="tab-btn" id="tabPlay" onclick="switchPayTab('play')">▶️ Google Play (Android)</button>
+      </div>
+
+      <div id="paneBank">
+        <div class="info-box">
+          <div><b>Android & Apple දෙකටම</b> — අමතර ගාස්තු නැත (රු. 599 පමණයි):</div>
+          <div class="bank-row">
+            <div>
+              <div id="bankNameTxt" style="font-weight:700;"></div>
+              <div id="accNoTxt" style="color:#93c5fd; font-weight:800; font-size:14.5px; letter-spacing:0.5px;"></div>
+              <div id="accHolderTxt" style="font-size:11.5px; color:#cbd5e1;"></div>
+            </div>
+            <button class="copy-btn" onclick="copyAccNumber()">📋 Copy</button>
+          </div>
+        </div>
+
+        <input type="text" id="studentName" class="field" placeholder="ඔබේ නම (උදා: කසුන් පෙරේරා)" />
+        <input type="email" id="studentEmail" class="field" placeholder="ඇප් එකට දෙන Email ලිපිනය" />
+
+        <button class="btn btn-wa" onclick="sendPaymentWhatsApp()">
+          📲 Slip එක WhatsApp කරලා Unlock කරගන්න
+        </button>
+      </div>
+
+      <div id="panePlay" style="display:none;">
+        <div class="info-box">
+          <b>Android දුරකථන සඳහා:</b><br />
+          1. Play Store එකෙන් <b>Baymax AL</b> Download කරගන්න.<br />
+          2. ඇප් එක ඇතුළේ <b>"Unlock Forever — රු. 599"</b> ඔබන්න.<br />
+          3. ඔබේ <b>Bank Card</b> එකෙන් හෝ <b>Dialog / Mobitel / Hutch / Airtel SIM Reload</b> එකෙන් තත්පර 5න් ස්වයංක්‍රීයව Unlock වේ!
+        </div>
+        <button class="btn btn-primary-full" onclick="handleAndroidDownload()">
+          🤖 Android App එක ගන්න
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const CONFIG = {
+      encodedTarget: "OTQ3MTMyNDIxODQ=",
+      bankName: "Bank of Ceylon — Walasmulla Branch (517)",
+      accountNumber: "0094822041",
+      accountHolder: "MR U G P N UYANGODA",
+      androidDownloadUrl: "https://play.google.com/store/apps/details?id=com.study.baymax_al",
+      appleWebAppUrl: "https://upnirmal2004-star.github.io/baymax_al_app/",
+      logoImageUrl: ""
+    };
+
+    document.getElementById("bankNameTxt").textContent = CONFIG.bankName;
+    document.getElementById("accNoTxt").textContent = CONFIG.accountNumber;
+    document.getElementById("accHolderTxt").textContent = CONFIG.accountHolder;
+
+    if (CONFIG.logoImageUrl) {
+      document.getElementById("logoContainer").innerHTML =
+        `<img src="${CONFIG.logoImageUrl}" alt="Baymax AL" />`;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function switchPayTab(tab) {
+      const isBank = tab === "bank";
+      document.getElementById("tabBank").classList.toggle("active", isBank);
+      document.getElementById("tabPlay").classList.toggle("active", !isBank);
+      document.getElementById("paneBank").style.display = isBank ? "block" : "none";
+      document.getElementById("panePlay").style.display = isBank ? "none" : "block";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyAccNumber() {
+      const text = CONFIG.accountNumber;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("✅ ගිණුම් අංකය Copy වුණා!"));
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("✅ ගිණුම් අංකය Copy වුණා!");
+      }
+    }
+
+    function handleAndroidDownload() {
+      window.open(CONFIG.androidDownloadUrl, "_blank");
+    }
+
+    function openAppleWebApp() {
+      window.open(CONFIG.appleWebAppUrl, "_blank");
+    }
+
+    function getWaEndpoint() {
+      return atob(CONFIG.encodedTarget);
+    }
+
+    function sendPaymentWhatsApp() {
+      const name = document.getElementById("studentName").value.trim();
+      const email = document.getElementById("studentEmail").value.trim().toLowerCase();
+
+      if (!name) {
+        showToast("⚠️ කරුණාකර ඔබේ නම ඇතුළත් කරන්න");
+        return;
+      }
+      if (!email || !email.includes("@") || !email.includes(".")) {
+        showToast("⚠️ නිවැරදි Email ලිපිනයක් ඇතුළත් කරන්න");
+        return;
+      }
+
+      const msg =
+        `🎓 *Baymax AL — රු. 599 Payment Verification*\n\n` +
+        `👤 *නම:* ${name}\n` +
+        `📧 *Email:* ${email}\n\n` +
+        `මම රු. 599 ගෙවීම සිදු කළා. මෙන්න මගේ Bank Slip / Receipt එක 👇`;
+
+      const url = `https://wa.me/${getWaEndpoint()}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function openSupportWhatsApp(e) {
+      e.preventDefault();
+      const msg = "ආයුබෝවන්! Baymax AL ඇප් එක ගැන පොඩි විස්තරයක් දැනගන්න පුළුවන්ද?";
+      window.open(`https://wa.me/${getWaEndpoint()}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+  </script>
+</body>
+</html>
