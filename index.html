@@ -51,10 +51,10 @@
 
     .stage {
       width: 100%;
-      max-width: 470px;
+      max-width: 480px;
       height: 100%;
-      max-height: 760px;
-      padding: clamp(14px, 3vh, 26px) 18px;
+      max-height: 780px;
+      padding: clamp(10px, 2.2vh, 22px) 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -68,8 +68,8 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-radius: 30px;
-      padding: clamp(18px, 3.2vh, 28px) clamp(16px, 4vw, 24px);
+      border-radius: 28px;
+      padding: clamp(14px, 2.6vh, 24px) clamp(14px, 3.8vw, 22px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -81,16 +81,16 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(6px, 1.3vh, 10px);
+      gap: clamp(4px, 1vh, 8px);
     }
 
     .logo-ring {
-      width: clamp(64px, 10vh, 84px);
-      height: clamp(64px, 10vh, 84px);
-      border-radius: 24px;
-      padding: 3px;
+      width: clamp(52px, 8.2vh, 72px);
+      height: clamp(52px, 8.2vh, 72px);
+      border-radius: 20px;
+      padding: 2.5px;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 10px 24px rgba(59, 130, 246, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -99,13 +99,13 @@
     .logo-inner {
       width: 100%;
       height: 100%;
-      border-radius: 21px;
+      border-radius: 18px;
       background: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-size: clamp(30px, 5vh, 40px);
+      font-size: clamp(24px, 4.2vh, 34px);
     }
 
     .logo-inner img {
@@ -117,19 +117,19 @@
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
+      gap: 5px;
+      padding: 3px 11px;
       border-radius: 999px;
       background: rgba(59, 130, 246, 0.16);
       border: 1px solid rgba(59, 130, 246, 0.38);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #93c5fd;
     }
 
     h1 {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
-      font-size: clamp(23px, 3.8vh, 30px);
+      font-size: clamp(21px, 3.4vh, 28px);
       font-weight: 800;
       letter-spacing: -0.02em;
       background: linear-gradient(90deg, #ffffff, #bfdbfe, #fbcfe8);
@@ -138,59 +138,98 @@
     }
 
     .tagline {
-      font-size: clamp(12px, 1.7vh, 13.5px);
+      font-size: clamp(11.5px, 1.5vh, 13px);
       color: var(--muted);
-      line-height: 1.45;
-      max-width: 340px;
+      line-height: 1.4;
+      max-width: 350px;
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
-      margin-top: 2px;
+      gap: 5px;
     }
 
     .chip {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 10px;
+      padding: 3px 8px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #e2e8f0;
     }
 
+    /* Direct Front-Screen Payment & Download Notice */
+    .main-notice {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      border-radius: 16px;
+      padding: clamp(9px, 1.4vh, 12px) 12px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(6px, 1vh, 8px);
+      font-size: clamp(11px, 1.45vh, 12.2px);
+      line-height: 1.45;
+      color: #f1f5f9;
+    }
+
+    .notice-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .notice-item + .notice-item {
+      padding-top: clamp(6px, 1vh, 8px);
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    .notice-badge {
+      font-size: 14px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .hl-green {
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    .hl-amber {
+      color: #fcd34d;
+      font-weight: 700;
+    }
+
     .actions {
       display: flex;
       flex-direction: column;
-      gap: clamp(9px, 1.6vh, 13px);
+      gap: clamp(8px, 1.3vh, 11px);
       width: 100%;
     }
 
     .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .btn {
       border: none;
       cursor: pointer;
-      border-radius: 18px;
-      padding: clamp(12px, 1.9vh, 15px) 14px;
+      border-radius: 16px;
+      padding: clamp(10px, 1.6vh, 14px) 12px;
       font-family: inherit;
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 6px;
       font-weight: 700;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      transition: transform 0.16s ease, opacity 0.16s ease;
       text-decoration: none;
-      position: relative;
-      overflow: hidden;
     }
 
     .btn:active {
@@ -199,14 +238,10 @@
 
     .btn-download {
       flex-direction: column;
-      gap: 4px;
-      padding: clamp(13px, 2vh, 17px) 10px;
+      gap: 3px;
+      padding: clamp(10px, 1.6vh, 14px) 8px;
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-download:hover {
-      background: rgba(255, 255, 255, 0.14);
     }
 
     .btn-android {
@@ -220,36 +255,35 @@
     }
 
     .btn-icon {
-      font-size: clamp(20px, 3vh, 24px);
+      font-size: clamp(18px, 2.6vh, 22px);
       line-height: 1;
     }
 
     .btn-title {
-      font-size: clamp(12.5px, 1.8vh, 14px);
+      font-size: clamp(12px, 1.65vh, 13.5px);
       font-weight: 800;
     }
 
     .btn-sub {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--muted);
       font-weight: 600;
     }
 
     .btn-pay {
       width: 100%;
-      padding: clamp(13px, 2.1vh, 16px) 14px;
+      padding: clamp(12px, 1.8vh, 15px) 14px;
       background: linear-gradient(95deg, #2563eb, #ec4899);
-      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.35);
-      font-size: clamp(14px, 2vh, 15.5px);
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.35);
+      font-size: clamp(13.5px, 1.85vh, 15px);
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .btn-pay-sub {
       font-size: 10.5px;
       font-weight: 600;
       opacity: 0.94;
-      line-height: 1.3;
     }
 
     .footer {
@@ -259,7 +293,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 8px;
+      padding-top: 6px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -325,50 +359,6 @@
       color: #fff;
       font-size: 16px;
       cursor: pointer;
-    }
-
-    .notice-banner {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.42);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #fef3c7;
-      margin-bottom: 12px;
-    }
-
-    .notice-banner div + div {
-      margin-top: 5px;
-      padding-top: 5px;
-      border-top: 1px dashed rgba(245, 158, 11, 0.3);
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 4px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 6px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
     }
 
     .info-box {
@@ -497,12 +487,28 @@
         </div>
       </div>
 
+      <!-- Direct Front-Screen Instructions (No need to open a popup to read this) -->
+      <div class="main-notice">
+        <div class="notice-item">
+          <span class="notice-badge">🤖</span>
+          <div>
+            <span class="hl-green">Android පාරිභෝගිකයන් හට</span> Google Play Store හෝ මෙම වෙබ්සයිට් එක මගින් App එක Download කරගත හැකි අතර, App එක ඇතුළේ ඇති <b>Online සේවා මගින් ගෙවීම්</b> කළ හැක.
+          </div>
+        </div>
+        <div class="notice-item">
+          <span class="notice-badge">🍎</span>
+          <div>
+            <span class="hl-amber">Apple පාරිභෝගිකයන් සහ Online ගෙවීම් සිදු කළ නොහැකි අය</span> මෙම වෙබ්සයිට් එකේ ඇති <b>Bank Slip ක්‍රමය</b> භාවිතා කරන්න.
+          </div>
+        </div>
+      </div>
+
       <div class="actions">
         <div class="btn-row">
           <button class="btn btn-download btn-android" onclick="handleAndroidDownload()">
             <span class="btn-icon">🤖</span>
             <span class="btn-title">Download</span>
-            <span class="btn-sub">For Android</span>
+            <span class="btn-sub">For Android (Play Store)</span>
           </button>
 
           <button class="btn btn-download btn-apple" onclick="openModal('appleModal')">
@@ -513,8 +519,8 @@
         </div>
 
         <button class="btn btn-pay" onclick="openModal('payModal')">
-          <span>🚀 Payment — Unlock Forever (රු. 599)</span>
-          <span class="btn-pay-sub">🤖 Android: App තුළ Online ගෙවීම් ඇත • 🍎 Apple: Slip පමණි</span>
+          <span>🏦 Bank Slip ක්‍රමයෙන් ගෙවන්න (රු. 599)</span>
+          <span class="btn-pay-sub">Apple අයට සහ Online ගෙවීම් නොහැකි අය සඳහා</span>
         </button>
       </div>
 
@@ -540,69 +546,38 @@
         <li><b>2.</b> Safari යට මැද තියෙන <b>Share (⬆️)</b> icon එක ටච් කරන්න.</li>
         <li><b>3.</b> <b>"Add to Home Screen"</b> ➔ <b>"Add"</b> ඔබන්න. එවෙලේම Baymax AL අයිකනය Home Screen එකට එනවා!</li>
       </ul>
-      <div class="notice-banner">
-        <div>🍎 <b>ගෙවීම් සටහන:</b> Apple පාරිභෝගිකයන් හට Online ගෙවීමේ ක්‍රමවේදය නොමැත. එබැවින් <b>Bank Slip ක්‍රමය පමණක්</b> භාවිතා කරන්න.</div>
-      </div>
       <button class="btn btn-primary-full" onclick="openAppleWebApp()">
         🍎 Apple App එක විවෘත කරන්න
       </button>
     </div>
   </div>
 
-  <!-- Payment Modal -->
+  <!-- Bank Slip Payment Modal -->
   <div class="modal-backdrop" id="payModal" onclick="backdropClose(event, 'payModal')">
     <div class="modal">
       <div class="modal-head">
-        <h2>💳 Baymax AL — රු. 599 (Lifetime)</h2>
+        <h2>🏦 Bank Slip ගෙවීම — රු. 599</h2>
         <button class="close-btn" onclick="closeModal('payModal')">✕</button>
       </div>
 
-      <!-- Clear Android vs Apple Payment Rule Notice -->
-      <div class="notice-banner">
-        <div>🤖 <b>Android පාරිභෝගිකයන් හට:</b> App එක තුළ Online ගෙවීමේ ක්‍රමවේදය ඇත (හෝ පහත Bank Slip ක්‍රමයද භාවිතා කළ හැක).</div>
-        <div>🍎 <b>Apple පාරිභෝගිකයන් හට:</b> Online ගෙවීමේ ක්‍රමවේදය නොමැත — <b>Bank Slip ක්‍රමය පමණක්</b> භාවිතා කරන්න.</div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" id="tabBank" onclick="switchPayTab('bank')">🏦 Bank Slip ක්‍රමය</button>
-        <button class="tab-btn" id="tabPlay" onclick="switchPayTab('play')">🤖 Android Online ගෙවීම්</button>
-      </div>
-
-      <!-- Tab 1: Bank Slip Method -->
-      <div id="paneBank">
-        <div class="info-box">
-          <div><b>🍎 Apple සඳහා අනිවාර්යයි</b> (Android සඳහාද භාවිතා කළ හැක) — රු. 599 පමණයි:</div>
-          <div class="bank-row">
-            <div>
-              <div id="bankNameTxt" style="font-weight:700;"></div>
-              <div id="accNoTxt" style="color:#93c5fd; font-weight:800; font-size:14.5px; letter-spacing:0.5px;"></div>
-              <div id="accHolderTxt" style="font-size:11.5px; color:#cbd5e1;"></div>
-            </div>
-            <button class="copy-btn" onclick="copyAccNumber()">📋 Copy</button>
+      <div class="info-box">
+        <div>පහත බැංකු ගිණුමට <b>රු. 599</b> තැන්පත් කර Slip එක WhatsApp එවන්න:</div>
+        <div class="bank-row">
+          <div>
+            <div id="bankNameTxt" style="font-weight:700;"></div>
+            <div id="accNoTxt" style="color:#93c5fd; font-weight:800; font-size:14.5px; letter-spacing:0.5px;"></div>
+            <div id="accHolderTxt" style="font-size:11.5px; color:#cbd5e1;"></div>
           </div>
+          <button class="copy-btn" onclick="copyAccNumber()">📋 Copy</button>
         </div>
-
-        <input type="text" id="studentName" class="field" placeholder="ඔබේ නම (උදා: කසුන් පෙරේරා)" />
-        <input type="email" id="studentEmail" class="field" placeholder="ඇප් එකට දෙන Email ලිපිනය" />
-
-        <button class="btn btn-wa" onclick="sendPaymentWhatsApp()">
-          📲 Bank Slip එක WhatsApp කරලා Unlock කරගන්න
-        </button>
       </div>
 
-      <!-- Tab 2: Android In-App Online Payment -->
-      <div id="panePlay" style="display:none;">
-        <div class="info-box">
-          <b>🤖 Android පාරිභෝගිකයන් සඳහා පමණි:</b><br />
-          1. Android App එක Download කරගෙන Open කරන්න.<br />
-          2. App එක ඇතුළේ <b>"Unlock Forever — රු. 599"</b> බොත්තම ඔබන්න.<br />
-          3. <b>Bank Card</b> එකෙන් හෝ <b>Dialog / Mobitel / Hutch / Airtel SIM Reload</b> මගින් App එක තුළදීම Online ගෙවා තත්පර 5න් Unlock කරගත හැක.<br /><br />
-          <span style="color:#fcd34d;">⚠️ Apple (iOS) පාරිභෝගිකයන් හට Online ගෙවීම් නොමැති බැවින් වම් පස <b>"🏦 Bank Slip ක්‍රමය"</b> පමණක් භාවිතා කරන්න.</span>
-        </div>
-        <button class="btn btn-primary-full" onclick="handleAndroidDownload()">
-          🤖 Android App එක ගන්න
-        </button>
-      </div>
+      <input type="text" id="studentName" class="field" placeholder="ඔබේ නම (උදා: කසුන් පෙරේරා)" />
+      <input type="email" id="studentEmail" class="field" placeholder="ඇප් එකට දෙන Email ලිපිනය" />
+
+      <button class="btn btn-wa" onclick="sendPaymentWhatsApp()">
+        📲 Bank Slip එක WhatsApp කරලා Unlock කරගන්න
+      </button>
     </div>
   </div>
 
@@ -638,14 +613,6 @@
 
     function backdropClose(e, id) {
       if (e.target.id === id) closeModal(id);
-    }
-
-    function switchPayTab(tab) {
-      const isBank = tab === "bank";
-      document.getElementById("tabBank").classList.toggle("active", isBank);
-      document.getElementById("tabPlay").classList.toggle("active", !isBank);
-      document.getElementById("paneBank").style.display = isBank ? "block" : "none";
-      document.getElementById("panePlay").style.display = isBank ? "none" : "block";
     }
 
     function showToast(msg) {
