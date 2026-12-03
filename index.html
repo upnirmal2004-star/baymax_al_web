@@ -7,7 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Baymax AL" />
-  <title>Baymax AL — ඔබේ A/L සහකරු</title>
+  <title>Baymax AL — ශ්‍රී ලංකා G.C.E. A/L Smart Study App</title>
+  <meta name="description" content="Baymax AL — උසස් පෙළ විභාගය ජයගන්න AI ගුරුතුමා, Focus Train, Study DND, Smart Timetable සහ Past Papers ඇප් එක Download කරගන්න." />
+  <meta name="keywords" content="Baymax AL, Baymax A Level, A/L study app Sri Lanka, Baymax AL download" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -235,18 +237,19 @@
 
     .btn-pay {
       width: 100%;
-      padding: clamp(14px, 2.2vh, 17px) 16px;
+      padding: clamp(13px, 2.1vh, 16px) 14px;
       background: linear-gradient(95deg, #2563eb, #ec4899);
       box-shadow: 0 12px 30px rgba(236, 72, 153, 0.35);
-      font-size: clamp(14px, 2vh, 16px);
+      font-size: clamp(14px, 2vh, 15.5px);
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .btn-pay-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      opacity: 0.92;
+      opacity: 0.94;
+      line-height: 1.3;
     }
 
     .footer {
@@ -322,6 +325,23 @@
       color: #fff;
       font-size: 16px;
       cursor: pointer;
+    }
+
+    .notice-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #fef3c7;
+      margin-bottom: 12px;
+    }
+
+    .notice-banner div + div {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(245, 158, 11, 0.3);
     }
 
     .tabs {
@@ -422,7 +442,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-size: 12.8px;
       line-height: 1.45;
     }
@@ -494,7 +514,7 @@
 
         <button class="btn btn-pay" onclick="openModal('payModal')">
           <span>🚀 Payment — Unlock Forever (රු. 599)</span>
-          <span class="btn-pay-sub">එක වරක් පමණයි • Android & Apple දෙකටම</span>
+          <span class="btn-pay-sub">🤖 Android: App තුළ Online ගෙවීම් ඇත • 🍎 Apple: Slip පමණි</span>
         </button>
       </div>
 
@@ -505,13 +525,14 @@
     </section>
   </main>
 
+  <!-- Apple Download Modal -->
   <div class="modal-backdrop" id="appleModal" onclick="backdropClose(event, 'appleModal')">
     <div class="modal">
       <div class="modal-head">
         <h2>🍎 Download for Apple (iOS)</h2>
         <button class="close-btn" onclick="closeModal('appleModal')">✕</button>
       </div>
-      <p style="font-size:12.5px; color:#cbd5e1; margin-bottom:12px;">
+      <p style="font-size:12.5px; color:#cbd5e1; margin-bottom:10px;">
         iPhone / iPad වල App Store නැතිව තත්පර 10න් ඇප් එක Home Screen එකට දාගන්න පුළුවන්:
       </p>
       <ul class="step-list">
@@ -519,12 +540,16 @@
         <li><b>2.</b> Safari යට මැද තියෙන <b>Share (⬆️)</b> icon එක ටච් කරන්න.</li>
         <li><b>3.</b> <b>"Add to Home Screen"</b> ➔ <b>"Add"</b> ඔබන්න. එවෙලේම Baymax AL අයිකනය Home Screen එකට එනවා!</li>
       </ul>
+      <div class="notice-banner">
+        <div>🍎 <b>ගෙවීම් සටහන:</b> Apple පාරිභෝගිකයන් හට Online ගෙවීමේ ක්‍රමවේදය නොමැත. එබැවින් <b>Bank Slip ක්‍රමය පමණක්</b> භාවිතා කරන්න.</div>
+      </div>
       <button class="btn btn-primary-full" onclick="openAppleWebApp()">
         🍎 Apple App එක විවෘත කරන්න
       </button>
     </div>
   </div>
 
+  <!-- Payment Modal -->
   <div class="modal-backdrop" id="payModal" onclick="backdropClose(event, 'payModal')">
     <div class="modal">
       <div class="modal-head">
@@ -532,14 +557,21 @@
         <button class="close-btn" onclick="closeModal('payModal')">✕</button>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" id="tabBank" onclick="switchPayTab('bank')">🏦 Bank / Slip (0% Fee)</button>
-        <button class="tab-btn" id="tabPlay" onclick="switchPayTab('play')">▶️ Google Play (Android)</button>
+      <!-- Clear Android vs Apple Payment Rule Notice -->
+      <div class="notice-banner">
+        <div>🤖 <b>Android පාරිභෝගිකයන් හට:</b> App එක තුළ Online ගෙවීමේ ක්‍රමවේදය ඇත (හෝ පහත Bank Slip ක්‍රමයද භාවිතා කළ හැක).</div>
+        <div>🍎 <b>Apple පාරිභෝගිකයන් හට:</b> Online ගෙවීමේ ක්‍රමවේදය නොමැත — <b>Bank Slip ක්‍රමය පමණක්</b> භාවිතා කරන්න.</div>
       </div>
 
+      <div class="tabs">
+        <button class="tab-btn active" id="tabBank" onclick="switchPayTab('bank')">🏦 Bank Slip ක්‍රමය</button>
+        <button class="tab-btn" id="tabPlay" onclick="switchPayTab('play')">🤖 Android Online ගෙවීම්</button>
+      </div>
+
+      <!-- Tab 1: Bank Slip Method -->
       <div id="paneBank">
         <div class="info-box">
-          <div><b>Android & Apple දෙකටම</b> — අමතර ගාස්තු නැත (රු. 599 පමණයි):</div>
+          <div><b>🍎 Apple සඳහා අනිවාර්යයි</b> (Android සඳහාද භාවිතා කළ හැක) — රු. 599 පමණයි:</div>
           <div class="bank-row">
             <div>
               <div id="bankNameTxt" style="font-weight:700;"></div>
@@ -554,16 +586,18 @@
         <input type="email" id="studentEmail" class="field" placeholder="ඇප් එකට දෙන Email ලිපිනය" />
 
         <button class="btn btn-wa" onclick="sendPaymentWhatsApp()">
-          📲 Slip එක WhatsApp කරලා Unlock කරගන්න
+          📲 Bank Slip එක WhatsApp කරලා Unlock කරගන්න
         </button>
       </div>
 
+      <!-- Tab 2: Android In-App Online Payment -->
       <div id="panePlay" style="display:none;">
         <div class="info-box">
-          <b>Android දුරකථන සඳහා:</b><br />
-          1. Play Store එකෙන් <b>Baymax AL</b> Download කරගන්න.<br />
-          2. ඇප් එක ඇතුළේ <b>"Unlock Forever — රු. 599"</b> ඔබන්න.<br />
-          3. ඔබේ <b>Bank Card</b> එකෙන් හෝ <b>Dialog / Mobitel / Hutch / Airtel SIM Reload</b> එකෙන් තත්පර 5න් ස්වයංක්‍රීයව Unlock වේ!
+          <b>🤖 Android පාරිභෝගිකයන් සඳහා පමණි:</b><br />
+          1. Android App එක Download කරගෙන Open කරන්න.<br />
+          2. App එක ඇතුළේ <b>"Unlock Forever — රු. 599"</b> බොත්තම ඔබන්න.<br />
+          3. <b>Bank Card</b> එකෙන් හෝ <b>Dialog / Mobitel / Hutch / Airtel SIM Reload</b> මගින් App එක තුළදීම Online ගෙවා තත්පර 5න් Unlock කරගත හැක.<br /><br />
+          <span style="color:#fcd34d;">⚠️ Apple (iOS) පාරිභෝගිකයන් හට Online ගෙවීම් නොමැති බැවින් වම් පස <b>"🏦 Bank Slip ක්‍රමය"</b> පමණක් භාවිතා කරන්න.</span>
         </div>
         <button class="btn btn-primary-full" onclick="handleAndroidDownload()">
           🤖 Android App එක ගන්න
